@@ -9,18 +9,24 @@ function h($str) {
     return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
 }
 
-$name     = isset($_POST['name']) ? h($_POST['name']) : '';
-$age      = isset($_POST['age']) ? h($_POST['age']) : '';
+$name     = isset($_POST['name']) ? h(trim($_POST['name'])) : '';
+$age      = isset($_POST['age']) ? h(trim($_POST['age'])) : '';
 $phone    = isset($_POST['phone']) ? h($_POST['phone']) : '';
 $email    = isset($_POST['email']) ? h($_POST['email']) : '';
 $address  = isset($_POST['address']) ? h($_POST['address']) : '';
 $question = isset($_POST['question']) ? h($_POST['question']) : '';
 $gender   = isset($_POST['gender']) ? h($_POST['gender']) : '';
 
-if (!preg_match('/^[\p{Hiragana}\p{Katakana}\p{Han}A-Za-z]+$/u', $name)) {
+if ($name === '') {
+    die('名前を入力してください。');
+}
+else if (!preg_match('/^[\p{Hiragana}\p{Katakana}\p{Han}A-Za-z]+$/u', $name)) {
     die('名前はひらがな・カタカナ・漢字・英字のみ使用できます。');
 }
-else if (!preg_match('/^[0-9]+$/', $age) || $age < 0 || $age > 150) {
+else if ($age === '') {
+    die('年齢を入力してください。');
+}
+else if (!preg_match('/^[0-9]+$/', $age) || (int)$age < 0 || (int)$age > 150) {
     die('年齢は0から150の範囲で入力してください。');
 }
 else if (!preg_match('/^[0-9-]+$/', $phone)) {
